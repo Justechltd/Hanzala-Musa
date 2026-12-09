@@ -56,7 +56,22 @@ class Handler(SimpleHTTPRequestHandler):
             raise ValueError("too large")
         return json.loads(self.rfile.read(n) or b"{}")
 
+    def translate_path(self, path):
+        # Clean addresses, as on Vercel: /about serves about.html
+        p = super().translate_path(path)
+        if not Path(p).exists() and Path(p + ".html").is_file():
+            return p + ".html"
+        return p
+
     def do_GET(self):
+        # Clean addresses: /about.html redirects to /about, like Vercel's cleanUrls
+        bare = self.path.split("?")[0].split("#")[0]
+        if bare.endswith(".html") and not bare.startswith("/api"):
+            q = self.path[len(bare):]
+            self.send_response(308)
+            self.send_header("Location", ("/" if bare == "/index.html" else bare[:-5]) + q)
+            self.end_headers()
+            return
         if self.path.startswith("/api/store"):
             with LOCK:
                 return self._json(200, load())
