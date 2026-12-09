@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src" / "pages"
 
-SITE = "https://hanzalamusa.com"
+SITE = "https://hanzala-musa.vercel.app"  # demo address; set back to https://hanzalamusa.com at launch
 
 MARK = '<img class="mark" src="img/hm-mark.png" width="209" height="240" alt="">'
 
@@ -31,7 +31,7 @@ HEAD = """<!doctype html>
 <link rel="canonical" href="{site}/{canon}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{site}/img/tank.webp">
+<meta property="og:image" content="{site}/img/og.jpg">
 <meta name="theme-color" content="#06070C">
 <link rel="icon" type="image/png" href="img/hm-mark-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
