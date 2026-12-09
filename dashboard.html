@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coach dashboard · Hanzala Musa (demo)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06070C">
+<link rel="icon" type="image/png" href="img/hm-mark-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/dash.css">
+</head>
+<body class="dash">
+<div class="demo-strip">Coach view · demo with <b>sample data</b> (names starting "Sample:" are invented) · bookings you make on the site appear here · <button id="reset" class="linkbtn">Reset demo</button></div>
+<header class="d-head">
+  <div class="d-top">
+    <div><span class="eyebrow" id="today-label"></span><h1>Hi, Hanzala</h1></div>
+    <div class="topacts"><button type="button" class="btn sm" id="add">+ Add booking</button><a class="btn ghost sm" href="index.html">View site</a></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <nav class="tabs" role="tablist" aria-label="Dashboard sections">
+    <button role="tab" aria-selected="true" data-tab="today">Today</button>
+    <button role="tab" aria-selected="false" data-tab="requests">New <span class="count" id="req-count"></span></button>
+    <button role="tab" aria-selected="false" data-tab="week">Week</button>
+    <button role="tab" aria-selected="false" data-tab="trials">Trials</button>
+    <button role="tab" aria-selected="false" data-tab="hours">Hours</button>
+  </nav>
+</header>
+
+<main class="d-main">
+  <section class="tab" data-tab="today" aria-label="Today"><p class="hint">Tap a booking to confirm, move, cancel, mark attended or add a note.</p><div id="today"></div></section>
+  <section class="tab" data-tab="requests" hidden aria-label="New bookings"><p class="hint">New bookings land here. Tap one to confirm it; "Call first" means a health answer needs a call before the session.</p><div id="requests"></div></section>
+  <section class="tab" data-tab="week" hidden aria-label="This week"><div id="week"></div></section>
+  <section class="tab" data-tab="trials" hidden aria-label="Trials and clients">
+    <h2 class="d-h">From trial to client</h2>
+    <div class="funnel" id="funnel"></div>
+    <h2 class="d-h">Where bookings came from <span class="muted small">last 30 days</span></h2>
+    <div class="bars" id="sources"></div>
+    <p class="hint">This is how the content plan is judged: not likes, but which channel brings people who book and show up.</p>
+    <h2 class="d-h">Active clients</h2>
+    <div id="clients"></div>
+  </section>
+  <section class="tab" data-tab="hours" hidden aria-label="Hours and settings">
+    <div id="hours"></div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-h"><div class="sheet-card" id="sheet-card"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

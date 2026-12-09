@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Free Trial Session · Hanzala Musa</title>
+<meta name="description" content="Pick a session, choose a time, and tell Hanzala about your goal. Confirmation by WhatsApp.">
+<meta name="robots" content="noindex, nofollow"><!-- demo only: remove at launch -->
+<link rel="canonical" href="https://hanzalamusa.com/book.html">
+<meta property="og:title" content="Book a Free Trial Session · Hanzala Musa">
+<meta property="og:description" content="Pick a session, choose a time, and tell Hanzala about your goal. Confirmation by WhatsApp.">
+<meta property="og:image" content="https://hanzalamusa.com/img/tank.webp">
+<meta name="theme-color" content="#06070C">
+<link rel="icon" type="image/png" href="img/hm-mark-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/book.css">
+
+</head>
+<body class="page-book">
+<div class="demo-strip">Demo by Experius for Hanzala Musa · sample content and data, not live · items marked <span style="background:#141414;color:#F5C451;border-radius:4px;padding:0 5px">to confirm</span> need your answer · <a href="dashboard.html">Coach dashboard (demo)</a></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Hanzala Musa, home"><img class="mark" src="img/hm-mark.png" width="209" height="240" alt="">Hanzala Musa</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="programs.html">Programs</a><a href="fight-training.html">Fight training</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="btn sm" href="book.html">Book a free trial</a></nav>
+  </div>
+</header>
+<main id="main">
+<!--js:data.js,store.js,book.js-->
+<!--css:book.css-->
+<div class="book-wrap wrap">
+  <div class="book-head">
+    <span class="eyebrow">Book a session</span>
+    <h1 class="book-title">Your first round starts here.</h1>
+    <ol class="progress" aria-label="Booking steps">
+      <li data-step="1">Session</li><li data-step="2">Goal</li><li data-step="3">Time</li><li data-step="4">You</li>
+    </ol>
+  </div>
+
+  <form id="book" novalidate>
+    <!-- 1 SESSION -->
+    <fieldset class="step-panel" data-panel="1">
+      <legend class="q">What would you like to book?</legend>
+      <div class="opts" id="opt-session"></div>
+      <div class="sub" id="fight-format" hidden>
+        <p class="q2">One-to-one or the class?</p>
+        <div class="seg" role="radiogroup" aria-label="Fight training format">
+          <label><input type="radio" name="format" value="1to1"><span>One-to-one</span></label>
+          <label><input type="radio" name="format" value="class"><span>Weekend class</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 2 GOAL -->
+    <fieldset class="step-panel" data-panel="2" hidden>
+      <legend class="q">What's your main goal?</legend>
+      <div class="opts grid" id="opt-goal"></div>
+      <p class="q2">Where are you with training?</p>
+      <div class="seg" id="opt-level" role="radiogroup" aria-label="Training experience"></div>
+    </fieldset>
+
+    <!-- 3 TIME -->
+    <fieldset class="step-panel" data-panel="3" hidden>
+      <legend class="q">Pick a day and time</legend>
+      <p class="where" id="where"></p>
+      <div class="days" id="days" role="radiogroup" aria-label="Day"></div>
+      <div class="slots" id="slots" role="radiogroup" aria-label="Time"></div>
+      <p class="small muted" id="slot-note"></p>
+    </fieldset>
+
+    <!-- 4 YOU -->
+    <fieldset class="step-panel" data-panel="4" hidden>
+      <legend class="q">A few details</legend>
+      <div class="fields">
+        <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><p class="err" hidden>Please add your name.</p></div>
+        <div class="f"><label for="f-phone">WhatsApp number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required><p class="help">Your confirmation and reminder come here.</p><p class="err" hidden>Please enter an 11-digit number starting with 01.</p></div>
+        <div class="f"><label for="f-email">Email <span class="opt-l">optional</span></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+        <div class="f"><label for="f-area">Area you live or work in</label><select id="f-area" name="area" required><option value="">Choose an area</option></select><p class="err" hidden>Please choose an area.</p></div>
+      </div>
+
+      <div class="health">
+        <p class="q2">Before you train</p>
+        <p class="small muted">Two quick questions so Hanzala can keep your first session safe. They are used only for that.</p>
+        <div class="yn" data-q="heart"><p>Has a doctor ever said you have a heart condition, or told you to exercise only with medical supervision?</p>
+          <div class="seg"><label><input type="radio" name="heart" value="no"><span>No</span></label><label><input type="radio" name="heart" value="yes"><span>Yes</span></label></div></div>
+        <div class="yn" data-q="injury"><p>Any injury, surgery or ongoing pain in the last 12 months?</p>
+          <div class="seg"><label><input type="radio" name="injury" value="no"><span>No</span></label><label><input type="radio" name="injury" value="yes"><span>Yes</span></label></div></div>
+        <p class="err" id="err-health" hidden>Please answer both questions.</p>
+        <div class="f" id="health-more" hidden><label for="f-health">Tell Hanzala a little more <span class="opt-l">optional</span></label><textarea id="f-health" name="healthNote" rows="2" placeholder="For example: knee surgery in 2025, fine now"></textarea>
+          <p class="help warn">Hanzala will call you before the session. Some conditions need a doctor's go-ahead first.</p></div>
+      </div>
+
+      <div class="f"><label for="f-source">How did you find Hanzala? <span class="opt-l">optional</span></label><select id="f-source" name="source"><option value="">Choose one</option></select></div>
+
+      <label class="consent" id="privacy"><input type="checkbox" id="f-consent" required><span>I agree that Hanzala keeps these details to prepare for and follow up on my session. They are used for nothing else. Experius can open them only to fix the booking system. I can ask for them to be deleted at any time.</span></label>
+      <p class="err" id="err-consent" hidden>Please tick the box to continue.</p>
+    </fieldset>
+
+    <div class="summary" id="summary" hidden></div>
+
+    <div class="book-nav">
+      <button type="button" class="btn ghost" id="back">Back</button>
+      <button type="button" class="btn" id="next">Continue</button>
+    </div>
+  </form>
+
+  <!-- DONE -->
+  <div class="done" id="done" hidden tabindex="-1">
+    <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+    <h1 class="book-title">You're booked.</h1>
+    <p class="lead" id="done-line"></p>
+    <div class="done-grid">
+      <div class="card" id="done-card"></div>
+      <div>
+        <p class="q2">On WhatsApp, a moment later</p>
+        <div class="wa-phone"><div class="wa-top"><span class="av">HM</span><b>Hanzala Musa</b></div><div class="wa-msg" id="wa-msg"></div></div>
+        <p class="small muted">In the demo nothing is sent. At launch this message goes out automatically, with a reminder the day before.</p>
+      </div>
+    </div>
+    <div class="done-actions">
+      <button class="btn ghost" id="ics">Add to calendar</button>
+      <a class="btn ghost" href="book.html">Book another</a>
+      <a class="btn" href="dashboard.html" id="to-dash">See it on Hanzala's dashboard</a>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><img class="mark" src="img/hm-mark.png" width="209" height="240" alt="">Hanzala Musa</a>
+        <p style="margin-top:12px;max-width:42ch">Certified personal trainer and kickboxing coach in Dhaka. Fat loss, strength and mobility, coached in person or online.</p>
+        <p class="small">In person at <span class="tbc">[Gym name], Dhaka</span></p>
+      </div>
+      <div>
+        <h4>Train</h4>
+        <ul>
+          <li><a href="programs.html#fat-loss">Round 1 · Fat loss</a></li>
+          <li><a href="programs.html#build-muscle">Round 2 · Build muscle</a></li>
+          <li><a href="programs.html#mobility">Round 3 · Mobility</a></li>
+          <li><a href="fight-training.html">Kickboxing and Muay Thai</a></li>
+          <li><a href="programs.html#online">Online coaching</a></li>
+          <li><a href="book.html">Book a free trial</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/HanzalaMusa" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/hanzala.musa/" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@flex.with.hanz" rel="noopener">TikTok · Flex with Hanz</a></li>
+          <li><a href="https://www.youtube.com/@flexwithhanz" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/in/hanzala-musa-965591176" rel="noopener">LinkedIn</a></li>
+          <li><a href="contact.html">All contact details</a></li>
+          <li><a href="mailto:kmhanzala@gmail.com"><span class="tbc">kmhanzala@gmail.com</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Hanzala Musa · <a href="book.html#privacy">How your details are used</a> · Demo built by Experius (experius.xyz), not the live site.</p>
+  </div>
+</footer>
+<div class="mob-cta">
+  <a class="btn" href="book.html">Book a free trial</a>
+  <a class="btn wa" href="https://wa.me/8801628002811?text=Hi%20Hanzala%2C%20I%27d%20like%20to%20ask%20about%20training." aria-label="Message on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.2-.3-.2-.5-.3Z"/></svg></a>
+</div>
+<script src="js/site.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/book.js"></script>
+</body>
+</html>

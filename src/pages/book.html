@@ -1,0 +1,98 @@
+<!--js:data.js,store.js,book.js-->
+<!--css:book.css-->
+<div class="book-wrap wrap">
+  <div class="book-head">
+    <span class="eyebrow">Book a session</span>
+    <h1 class="book-title">Your first round starts here.</h1>
+    <ol class="progress" aria-label="Booking steps">
+      <li data-step="1">Session</li><li data-step="2">Goal</li><li data-step="3">Time</li><li data-step="4">You</li>
+    </ol>
+  </div>
+
+  <form id="book" novalidate>
+    <!-- 1 SESSION -->
+    <fieldset class="step-panel" data-panel="1">
+      <legend class="q">What would you like to book?</legend>
+      <div class="opts" id="opt-session"></div>
+      <div class="sub" id="fight-format" hidden>
+        <p class="q2">One-to-one or the class?</p>
+        <div class="seg" role="radiogroup" aria-label="Fight training format">
+          <label><input type="radio" name="format" value="1to1"><span>One-to-one</span></label>
+          <label><input type="radio" name="format" value="class"><span>Weekend class</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 2 GOAL -->
+    <fieldset class="step-panel" data-panel="2" hidden>
+      <legend class="q">What's your main goal?</legend>
+      <div class="opts grid" id="opt-goal"></div>
+      <p class="q2">Where are you with training?</p>
+      <div class="seg" id="opt-level" role="radiogroup" aria-label="Training experience"></div>
+    </fieldset>
+
+    <!-- 3 TIME -->
+    <fieldset class="step-panel" data-panel="3" hidden>
+      <legend class="q">Pick a day and time</legend>
+      <p class="where" id="where"></p>
+      <div class="days" id="days" role="radiogroup" aria-label="Day"></div>
+      <div class="slots" id="slots" role="radiogroup" aria-label="Time"></div>
+      <p class="small muted" id="slot-note"></p>
+    </fieldset>
+
+    <!-- 4 YOU -->
+    <fieldset class="step-panel" data-panel="4" hidden>
+      <legend class="q">A few details</legend>
+      <div class="fields">
+        <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><p class="err" hidden>Please add your name.</p></div>
+        <div class="f"><label for="f-phone">WhatsApp number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required><p class="help">Your confirmation and reminder come here.</p><p class="err" hidden>Please enter an 11-digit number starting with 01.</p></div>
+        <div class="f"><label for="f-email">Email <span class="opt-l">optional</span></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+        <div class="f"><label for="f-area">Area you live or work in</label><select id="f-area" name="area" required><option value="">Choose an area</option></select><p class="err" hidden>Please choose an area.</p></div>
+      </div>
+
+      <div class="health">
+        <p class="q2">Before you train</p>
+        <p class="small muted">Two quick questions so Hanzala can keep your first session safe. They are used only for that.</p>
+        <div class="yn" data-q="heart"><p>Has a doctor ever said you have a heart condition, or told you to exercise only with medical supervision?</p>
+          <div class="seg"><label><input type="radio" name="heart" value="no"><span>No</span></label><label><input type="radio" name="heart" value="yes"><span>Yes</span></label></div></div>
+        <div class="yn" data-q="injury"><p>Any injury, surgery or ongoing pain in the last 12 months?</p>
+          <div class="seg"><label><input type="radio" name="injury" value="no"><span>No</span></label><label><input type="radio" name="injury" value="yes"><span>Yes</span></label></div></div>
+        <p class="err" id="err-health" hidden>Please answer both questions.</p>
+        <div class="f" id="health-more" hidden><label for="f-health">Tell Hanzala a little more <span class="opt-l">optional</span></label><textarea id="f-health" name="healthNote" rows="2" placeholder="For example: knee surgery in 2025, fine now"></textarea>
+          <p class="help warn">Hanzala will call you before the session. Some conditions need a doctor's go-ahead first.</p></div>
+      </div>
+
+      <div class="f"><label for="f-source">How did you find Hanzala? <span class="opt-l">optional</span></label><select id="f-source" name="source"><option value="">Choose one</option></select></div>
+
+      <label class="consent" id="privacy"><input type="checkbox" id="f-consent" required><span>I agree that Hanzala keeps these details to prepare for and follow up on my session. They are used for nothing else. Experius can open them only to fix the booking system. I can ask for them to be deleted at any time.</span></label>
+      <p class="err" id="err-consent" hidden>Please tick the box to continue.</p>
+    </fieldset>
+
+    <div class="summary" id="summary" hidden></div>
+
+    <div class="book-nav">
+      <button type="button" class="btn ghost" id="back">Back</button>
+      <button type="button" class="btn" id="next">Continue</button>
+    </div>
+  </form>
+
+  <!-- DONE -->
+  <div class="done" id="done" hidden tabindex="-1">
+    <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+    <h1 class="book-title">You're booked.</h1>
+    <p class="lead" id="done-line"></p>
+    <div class="done-grid">
+      <div class="card" id="done-card"></div>
+      <div>
+        <p class="q2">On WhatsApp, a moment later</p>
+        <div class="wa-phone"><div class="wa-top"><span class="av">HM</span><b>Hanzala Musa</b></div><div class="wa-msg" id="wa-msg"></div></div>
+        <p class="small muted">In the demo nothing is sent. At launch this message goes out automatically, with a reminder the day before.</p>
+      </div>
+    </div>
+    <div class="done-actions">
+      <button class="btn ghost" id="ics">Add to calendar</button>
+      <a class="btn ghost" href="book.html">Book another</a>
+      <a class="btn" href="dashboard.html" id="to-dash">See it on Hanzala's dashboard</a>
+    </div>
+  </div>
+</div>
